@@ -1,0 +1,18 @@
+package com.EmployeeManegmentSystem.EmpManagement_System.Service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.EmployeeManegmentSystem.EmpManagement_System.Entity.Employee;
+import com.EmployeeManegmentSystem.EmpManagement_System.JpaRepository.EmployeeRepository;
+@Service
+public class EmployeeServiceIMPL implements EmployeService{
+    @Autowired
+	EmployeeRepository repo;
+	@Override
+	public Employee postEmployee(Employee employee) {
+		 Employee emp=repo.save(emp);
+		return null;
+	}
+
+}

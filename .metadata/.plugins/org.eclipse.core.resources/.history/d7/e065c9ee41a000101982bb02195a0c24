@@ -1,0 +1,12 @@
+package com.EmployeeManegmentSystem.EmpManagement_System.Service;
+
+import com.EmployeeManegmentSystem.EmpManagement_System.Entity.Employee;
+
+public interface EmployeService {
+
+	public Employee postEmployee(Employee employee);
+	public Employee GetEmployeeById(Long Id);
+	public Employee GetAllEmployee();
+	public Employee 
+	
+}

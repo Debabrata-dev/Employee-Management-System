@@ -1,0 +1,22 @@
+package com.EmployeeManegmentSystem.EmpManagement_System.Controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.EmployeeManegmentSystem.EmpManagement_System.Entity.Employee;
+import com.EmployeeManegmentSystem.EmpManagement_System.Service.EmployeService;
+
+@RestController
+@RequestMapping("/api")
+public class EmployeeController {
+	@Autowired
+    EmployeService service;
+	
+	@PostMapping("/employee")
+  public Employee postEmployee(@RequestBody Employee employee) {	
+		return null;
+	}
+}

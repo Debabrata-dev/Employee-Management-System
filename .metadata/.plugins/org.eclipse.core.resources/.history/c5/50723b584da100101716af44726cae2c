@@ -1,0 +1,55 @@
+package com.EmployeeManegmentSystem.EmpManagement_System.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.EmployeeManegmentSystem.EmpManagement_System.Entity.Employee;
+import com.EmployeeManegmentSystem.EmpManagement_System.JpaRepository.EmployeeRepository;
+@Service
+public class EmployeeServiceIMPL implements EmployeService{
+    @Autowired
+	EmployeeRepository repo;
+	@Override
+	public Employee postEmployee(Employee employee) {
+		    Employee emp=repo.save(employee);
+		return emp;
+	}
+	@Override
+	public Employee GetEmployeeById(Long Id) {
+		Optional<Employee> emp=repo.findById(Id);
+		if(emp.isEmpty()) {
+			System.err.println("Not Found");
+			throw new RuntimeException("Employee Dosnot Exist");
+		}
+		Employee empfound=emp.get();
+		return empfound;
+	}
+	@Override
+	public List<Employee> GetAllEmployee() {
+		 List<Employee> emp=repo.findAll();
+		return emp;
+	}
+	@Override
+	public void DelteEmployeeID(Long Id) {
+		GetEmployeeById(Id);
+		repo.deleteById(Id);
+	}
+	@Override
+	public Employee updateEmployee(Long id, Employee employee) {
+		Optional<Employee> op1=repo.findById(id);
+		if(op1.isPresent()) {
+			Employee existingEmploee=op1.get();
+			existingEmploee.setEmail(employee.getEmail());
+			existingEmploee.setName(employee.getName());
+			existingEmploee.setPhone(employee.getPhone());
+			existingEmploee.setDepartment(employee.getDepartment());
+			return repo.save(existingEmploee);
+		}
+		return null;
+	}
+	
+
+}

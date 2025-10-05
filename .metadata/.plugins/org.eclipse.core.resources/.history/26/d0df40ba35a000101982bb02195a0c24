@@ -1,0 +1,5 @@
+package com.EmployeeManegmentSystem.EmpManagement_System.Entity;
+
+public class Employee {
+
+}
